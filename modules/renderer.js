@@ -8,25 +8,14 @@ import { scene, camera, renderer, controls, player } from '../app.js';
 
 // Initialize Three.js scene
 export async function initThreeJS() {
-    // Create scene
-    window.scene = new THREE.Scene();
+    // Set up the scene which is already created in app.js
     scene.background = new THREE.Color(CONFIG.SKY_COLOR);
     scene.fog = new THREE.Fog(CONFIG.SKY_COLOR, 50, CONFIG.CHUNK_SIZE * CONFIG.RENDER_DISTANCE * 1.5);
     
-    // Create camera
-    window.camera = new THREE.PerspectiveCamera(
-        CONFIG.CAMERA_FOV, 
-        window.innerWidth / window.innerHeight, 
-        CONFIG.CAMERA_NEAR, 
-        CONFIG.CAMERA_FAR
-    );
+    // Set up the camera which is already created in app.js
     camera.position.set(0, CONFIG.PLAYER_HEIGHT + 3, 0);
     
-    // Create renderer
-    window.renderer = new THREE.WebGLRenderer({ 
-        antialias: true,
-        logarithmicDepthBuffer: true // Helps with z-fighting
-    });
+    // Set up the renderer which is already created in app.js
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.shadowMap.enabled = true;

@@ -5,14 +5,14 @@ import { initWebSim } from './modules/multiplayer.js';
 import { setupEventListeners } from './modules/controls.js';
 import { loadAssets } from './modules/assets.js';
 import { animate } from './modules/animation.js';
-import { showWelcomeModal } from './modules/ui.js';
+import { initUI } from './modules/ui.js';
 
 // Export needed references for other modules
 export let scene, camera, renderer, controls;
 export let player = { 
     position: new THREE.Vector3(0, 5, 0), 
     velocity: new THREE.Vector3(),
-    rotation: new THREE.Euler()
+    rotation: { y: 0 }
 };
 export let room;
 export let loadedChunks = {};
@@ -28,11 +28,18 @@ export let models = {};
 async function init() {
     room = new WebsimSocket();
     
+    // Initialize Three.js first
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(
+        75, window.innerWidth / window.innerHeight, 0.1, 1000
+    );
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    
     await initThreeJS();
     await initWebSim();
     loadAssets();
     setupEventListeners();
-    showWelcomeModal();
+    initUI();
     animate();
 }
 

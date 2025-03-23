@@ -71,17 +71,6 @@ function updatePlacementIndicator() {
     placementIndicator.geometry = geometry;
 }
 
-// Initialize UI
-export function initUI() {
-    // Set initial state of UI elements
-    document.getElementById('toggle-build-mode').textContent = 'Build Mode: OFF';
-    
-    // Set default selected items if needed
-    if (CONFIG.ASSET_TYPES.length > 0) {
-        selectAsset(CONFIG.ASSET_TYPES[0]);
-    }
-}
-
 // Show welcome modal on game start
 export function showWelcomeModal() {
     const modal = document.getElementById('welcome-modal');
@@ -96,4 +85,18 @@ export function showWelcomeModal() {
     document.getElementById('start-game-btn').addEventListener('click', () => {
         modal.classList.remove('active');
     });
+}
+
+// Initialize UI
+export function initUI() {
+    // Set initial state of UI elements
+    document.getElementById('toggle-build-mode').textContent = 'Build Mode: OFF';
+    
+    // Set default selected items if needed
+    if (CONFIG.ASSET_TYPES.length > 0) {
+        selectAsset(CONFIG.ASSET_TYPES[0]);
+    }
+    
+    // Show welcome modal
+    showWelcomeModal();
 }
