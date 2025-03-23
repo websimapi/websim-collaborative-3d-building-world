@@ -25,7 +25,7 @@ export async function initThreeJS() {
     document.getElementById('game-container').appendChild(renderer.domElement);
     
     // Create controls
-    window.controls = new PointerLockControls(camera, document.body);
+    controls = new PointerLockControls(camera, document.body);
     
     // Add lights
     createLights();
@@ -163,7 +163,7 @@ function createPlacementIndicator() {
         opacity: 0.5,
         wireframe: true
     });
-    window.placementIndicator = new THREE.Mesh(geometry, material);
+    placementIndicator = new THREE.Mesh(geometry, material);
     placementIndicator.visible = false;
     scene.add(placementIndicator);
 }

@@ -35,10 +35,7 @@ async function init() {
     );
     renderer = new THREE.WebGLRenderer({ antialias: true });
     
-    // Make sure controls is initialized before setting up event listeners
     await initThreeJS();
-    controls = window.controls; // Get controls initialized in initThreeJS
-    
     await initWebSim();
     loadAssets();
     setupEventListeners();
