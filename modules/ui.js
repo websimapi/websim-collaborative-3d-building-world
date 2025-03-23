@@ -81,3 +81,19 @@ export function initUI() {
         selectAsset(CONFIG.ASSET_TYPES[0]);
     }
 }
+
+// Show welcome modal on game start
+export function showWelcomeModal() {
+    const modal = document.getElementById('welcome-modal');
+    modal.classList.add('active');
+    
+    // Set up modal close button
+    document.getElementById('welcome-modal-close').addEventListener('click', () => {
+        modal.classList.remove('active');
+    });
+    
+    // Set up start game button
+    document.getElementById('start-game-btn').addEventListener('click', () => {
+        modal.classList.remove('active');
+    });
+}
