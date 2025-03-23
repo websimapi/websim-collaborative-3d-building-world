@@ -25,7 +25,7 @@ export async function initThreeJS() {
     document.getElementById('game-container').appendChild(renderer.domElement);
     
     // Create controls
-    window.controls = new PointerLockControls(camera, document.body);
+    controls = new PointerLockControls(camera, document.body);
     
     // Add lights
     createLights();
