@@ -25,7 +25,7 @@ export async function initThreeJS() {
     document.getElementById('game-container').appendChild(renderer.domElement);
     
     // Create controls
-    controls = new PointerLockControls(camera, document.body);
+    window.controls = new PointerLockControls(camera, document.body);
     
     // Add lights
     createLights();
@@ -163,7 +163,6 @@ function createPlacementIndicator() {
         opacity: 0.5,
         wireframe: true
     });
-    // Fix: Don't try to assign to imported constant
     window.placementIndicator = new THREE.Mesh(geometry, material);
     placementIndicator.visible = false;
     scene.add(placementIndicator);

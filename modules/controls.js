@@ -14,6 +14,12 @@ let isCrouching = false;
 
 // Set up event listeners
 export function setupEventListeners() {
+    // Make sure controls exists before adding event listeners
+    if (!controls) {
+        console.error('Controls not initialized');
+        return;
+    }
+    
     // Click to start game and lock pointer
     document.addEventListener('click', (event) => {
         // Don't lock if clicking UI elements
