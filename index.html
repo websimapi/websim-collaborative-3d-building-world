@@ -4,6 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collaborative 3D Building World</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script type="importmap">
     {
       "imports": {
@@ -16,28 +17,308 @@
 </head>
 <body>
     <div id="game-container">
+        <!-- Loading Screen -->
         <div id="loading-screen">
             <div class="loading-content">
                 <h1>3D Collaborative Building World</h1>
                 <div class="spinner"></div>
-                <p>Loading world...</p>
+                <div class="loading-progress-container">
+                    <div id="loading-progress" class="loading-progress" style="width: 10%;"></div>
+                </div>
+                <p id="loading-text">Loading assets... 10%</p>
+                <p>Click anywhere to start the game once loaded</p>
             </div>
         </div>
         
+        <!-- Game HUD -->
         <div id="hud">
-            <div id="position-info">Position: X: 0, Y: 0, Z: 0 | Chunk: 0,0,0</div>
-            <div id="build-controls">
-                <button id="toggle-build-mode">Build Mode: OFF</button>
-                <div id="asset-selector" class="hidden">
-                    <h3>Select Asset</h3>
-                    <div id="asset-list"></div>
+            <!-- Crosshair -->
+            <div id="crosshair">
+                <div class="crosshair-part crosshair-horizontal"></div>
+                <div class="crosshair-part crosshair-vertical"></div>
+                <div class="crosshair-part crosshair-center"></div>
+            </div>
+            
+            <!-- Status Bar -->
+            <div id="status-bar">
+                <div id="position-info">Position: X: 0, Y: 0, Z: 0 | Chunk: 0,0,0</div>
+                <div id="game-status">
+                    <div class="status-item">
+                        <div class="status-icon"></div>
+                        <span id="game-mode">EXPLORING</span>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon"></div>
+                        <span id="online-players">0 players</span>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon"></div>
+                        <span id="flight-indicator">FLIGHT MODE</span>
+                    </div>
                 </div>
             </div>
-            <div id="instructions">
-                <p>WASD: Move | Space: Jump | Mouse: Look | E: Toggle Build Mode | Click: Place Object</p>
+            
+            <!-- Control Panel -->
+            <div id="control-panel">
+                <button id="toggle-build-mode" class="control-button">
+                    <i class="fas fa-hammer"></i> Build Mode
+                </button>
+                <button id="toggle-inventory" class="control-button">
+                    <i class="fas fa-box-open"></i> Inventory
+                </button>
+                <button id="toggle-settings" class="control-button">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+            
+            <!-- Build Panel -->
+            <div id="build-panel">
+                <div class="panel-header">
+                    <div class="panel-title">Build Tools</div>
+                </div>
+                <div class="panel-content">
+                    <div class="selection-info">
+                        <div class="selection-row">
+                            <span class="selection-label">Selected Asset:</span>
+                            <span id="selected-asset" class="selection-value">None</span>
+                        </div>
+                        <div class="selection-row">
+                            <span class="selection-label">Selected Color:</span>
+                            <span id="selected-color" class="selection-value">None</span>
+                        </div>
+                        <div class="selection-row">
+                            <span class="selection-label">Selected Texture:</span>
+                            <span id="selected-texture" class="selection-value">None</span>
+                        </div>
+                        <div class="selection-row">
+                            <span id="rotation-info">Rotation: 0°</span>
+                            <span id="scale-info">Scale: 1.0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Asset Selector -->
+                    <div id="asset-selector">
+                        <div class="selector-title">Select Asset</div>
+                        <div id="asset-list"></div>
+                    </div>
+                    
+                    <!-- Color Selector -->
+                    <div id="color-selector">
+                        <div class="selector-title">Select Color</div>
+                        <div id="color-list"></div>
+                    </div>
+                    
+                    <!-- Texture Selector -->
+                    <div id="texture-selector">
+                        <div class="selector-title">Select Texture</div>
+                        <div id="texture-list"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Inventory Panel -->
+            <div id="inventory-panel">
+                <div class="panel-header">
+                    <div class="panel-title">Inventory</div>
+                </div>
+                <div class="inventory-grid">
+                    <!-- Inventory slots will be generated dynamically -->
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                    <div class="inventory-slot"></div>
+                </div>
+            </div>
+            
+            <!-- Online Users -->
+            <div id="online-users">
+                <div class="panel-header">
+                    <div class="panel-title">Online Users</div>
+                </div>
+                <div class="user-list">
+                    <!-- User items will be generated dynamically -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Panel -->
+        <div id="settings-panel">
+            <div class="panel-header">
+                <div class="panel-title">Settings</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="settings-section">
+                <h3>Graphics</h3>
+                <div class="settings-row">
+                    <span class="settings-label">Render Distance</span>
+                    <div class="settings-control">
+                        <input type="range" min="1" max="10" value="3" class="settings-slider" id="render-distance">
+                        <span id="render-distance-value" class="settings-value">3</span>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">Shadows</span>
+                    <div class="settings-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked id="shadows-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">Antialiasing</span>
+                    <div class="settings-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked id="antialiasing-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>Gameplay</h3>
+                <div class="settings-row">
+                    <span class="settings-label">Mouse Sensitivity</span>
+                    <div class="settings-control">
+                        <input type="range" min="1" max="10" value="5" class="settings-slider" id="mouse-sensitivity">
+                        <span id="sensitivity-value" class="settings-value">5</span>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">Auto Jump</span>
+                    <div class="settings-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="auto-jump-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">Creative Flight</span>
+                    <div class="settings-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="flight-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>Audio</h3>
+                <div class="settings-row">
+                    <span class="settings-label">Master Volume</span>
+                    <div class="settings-control">
+                        <input type="range" min="0" max="100" value="75" class="settings-slider" id="master-volume">
+                        <span id="volume-value" class="settings-value">75%</span>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">Music</span>
+                    <div class="settings-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked id="music-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">Sound Effects</span>
+                    <div class="settings-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked id="sfx-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button secondary" id="settings-cancel">Cancel</button>
+                <button class="modal-button primary" id="settings-save">Save Changes</button>
+            </div>
+        </div>
+        
+        <!-- Welcome Modal -->
+        <div id="welcome-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Welcome to Virtual Builder World</div>
+                    <button id="welcome-modal-close" class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <h2>Build Together in Real-Time</h2>
+                    <p>Explore, create, and collaborate in this 3D multiplayer world.</p>
+                    
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-users"></i></div>
+                            <div class="feature-title">Multiplayer</div>
+                            <div class="feature-desc">Build with friends in real-time</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-cubes"></i></div>
+                            <div class="feature-title">Create</div>
+                            <div class="feature-desc">Design anything with simple tools</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                            <div class="feature-title">Explore</div>
+                            <div class="feature-desc">Discover a persistent world</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Controls</h3>
+                    <div class="controls-list">
+                        <div class="control-item">
+                            <span>Move</span>
+                            <span class="control-key">WASD</span>
+                        </div>
+                        <div class="control-item">
+                            <span>Jump</span>
+                            <span class="control-key">Space</span>
+                        </div>
+                        <div class="control-item">
+                            <span>Sprint</span>
+                            <span class="control-key">Shift</span>
+                        </div>
+                        <div class="control-item">
+                            <span>Toggle Build Mode</span>
+                            <span class="control-key">E</span>
+                        </div>
+                        <div class="control-item">
+                            <span>Place Block</span>
+                            <span class="control-key">Left Click</span>
+                        </div>
+                        <div class="control-item">
+                            <span>Remove Block</span>
+                            <span class="control-key">Right Click</span>
+                        </div>
+                        <div class="control-item">
+                            <span>Rotate Object</span>
+                            <span class="control-key">R</span>
+                        </div>
+                        <div class="control-item">
+                            <span>Open Inventory</span>
+                            <span class="control-key">I</span>
+                        </div>
+                        <div class="control-item">
+                            <span>Settings</span>
+                            <span class="control-key">ESC</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="start-game-btn">Start Building</button>
             </div>
         </div>
     </div>
+    
     <script type="module" src="config.js"></script>
     <script type="module" src="app.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
