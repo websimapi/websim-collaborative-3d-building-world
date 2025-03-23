@@ -1,4 +1,5 @@
 // Main entry point for the application
+import * as THREE from 'three';
 import { initThreeJS } from './modules/renderer.js';
 import { initWebSim } from './modules/multiplayer.js';
 import { setupEventListeners } from './modules/controls.js';
