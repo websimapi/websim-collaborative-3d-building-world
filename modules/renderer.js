@@ -163,6 +163,7 @@ function createPlacementIndicator() {
         opacity: 0.5,
         wireframe: true
     });
+    // Fix: Don't try to assign to imported constant
     window.placementIndicator = new THREE.Mesh(geometry, material);
     placementIndicator.visible = false;
     scene.add(placementIndicator);
